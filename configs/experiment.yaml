@@ -49,8 +49,8 @@ evaluation:
 
 logging:
   # Set to true to enable Comet ML logging
-  comet_enabled: true
-  comet_api_key: "Q0kpPTxTDtB44ZOXUnoJtOfqT"
+  comet_enabled: false
+  comet_api_key: ""
   comet_project: "retinopathology_640"
   experiment_name: ""
   experiment_tag: ""
