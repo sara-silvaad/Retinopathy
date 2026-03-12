@@ -1,0 +1,62 @@
+# Experiment configuration
+# ========================
+
+data:
+  # Path to the folder containing TFRecord files
+  tfrecord_dir: "/path/to/tfrecords"
+  # Number of TFRecords used for training (rest go to validation)
+  train_split: 17       # first N files → train, next files → val (last file excluded)
+  num_parallel_reads: 5
+  batch_size: 16
+  prefetch: 1
+  # Label encoding: "sparse" (int) or "onehot"
+  label_encoding: "sparse"
+
+model:
+  # Backbone: "inception", "xception", or "resnet"
+  backbone: "xception"
+  # Model variant: "sparse", "sparse_da", "sparse_regularized", "mse_da", "kappa_loss"
+  variant: "sparse_da"
+  # Whether to fine-tune backbone layers
+  trainable: true
+  # Number of backbone layers to unfreeze (from the end)
+  num_trainable_layers: 311
+  # Whether to include FC layers (1024 → 512) before output (only for "sparse" variant)
+  fc_layers: true
+  # Data augmentation preset: 1 or 2 (only for DA variants)
+  da_preset: 1
+  # Augmentation factor
+  aug_factor: 0.2
+
+training:
+  epochs: 10
+  optimizer: "sgd"       # "sgd" or "adam"
+  learning_rate: 0.01
+  seed: 42
+
+  # Callbacks
+  early_stopping:
+    enabled: false
+    patience: 5
+
+evaluation:
+  # Image size used during preprocessing
+  image_size: [640, 640]
+  num_classes: 5
+  class_names: ["0", "1", "2", "3", "4"]
+  # Custom thresholds for MSE regression rounding (list of 4 floats)
+  mse_thresholds: [0.5, 1.5, 2.5, 3.5]
+
+logging:
+  # Set to true to enable Comet ML logging
+  comet_enabled: true
+  comet_api_key: "Q0kpPTxTDtB44ZOXUnoJtOfqT"
+  comet_project: "retinopathology_640"
+  experiment_name: ""
+  experiment_tag: ""
+
+checkpoints:
+  # Directory where model checkpoints are saved
+  save_dir: "checkpoints"
+  # Filename for best-model checkpoint
+  best_model_name: "best_model.h5"

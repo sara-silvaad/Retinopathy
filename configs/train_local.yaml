@@ -1,0 +1,46 @@
+# Local training configuration
+# ============================
+# Uses the 4 TFRecord shards in data/ (~6,144 samples).
+# Splits 3 shards for training, 1 for validation.
+
+data:
+  tfrecord_dir: "data"
+  train_split: 3                    # first 3 shards → train, remaining → val
+  num_parallel_reads: 4
+  batch_size: 8
+  prefetch: 1
+  label_encoding: "sparse"
+
+model:
+  backbone: "inception"
+  variant: "sparse"
+  # Fine-tune: unfreeze top layers for better learning
+  trainable: true
+  num_trainable_layers: 50
+  fc_layers: true
+  da_preset: 1
+  aug_factor: 0.2
+
+training:
+  epochs: 3
+  optimizer: "adam"
+  learning_rate: 0.0001
+  seed: 42
+  early_stopping:
+    enabled: true
+    patience: 3
+
+evaluation:
+  image_size: [299, 299]
+  num_classes: 5
+  class_names: ["0", "1", "2", "3", "4"]
+  mse_thresholds: [0.5, 1.5, 2.5, 3.5]
+
+logging:
+  comet_enabled: false
+  comet_api_key: ""
+  comet_project: ""
+
+checkpoints:
+  save_dir: "checkpoints"
+  best_model_name: "train_local_best.h5"

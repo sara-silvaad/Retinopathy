@@ -1,0 +1,45 @@
+# Data (large files – download with scripts/prepare_data.py)
+data/
+*.zip
+*.zip.*
+
+# Model checkpoints
+checkpoints/
+*.h5
+*.hdf5
+*.keras
+saved_models/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE / editors
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Comet ML
+.cometml-runs/
+
+# Logs & outputs
+*.log
+wandb/
+runs/
+outputs/
+*.png
+*.tfrec

@@ -1,0 +1,48 @@
+# Smoke-test configuration
+# ========================
+# Uses a single TFRecord shard for a quick end-to-end sanity check.
+# NOT for real training — just to verify the pipeline works.
+
+data:
+  tfrecord_dir: "data"              # folder containing train00-1536.tfrec
+  train_split: 1                    # use only 1 shard (file-based split: 1 train, rest val)
+  val_fraction: 0.2
+  batch_size: 8
+  prefetch: 1
+  num_parallel_reads: 1
+  label_encoding: "sparse"
+
+model:
+  backbone: "inception"
+  variant: "sparse"
+  trainable: false                 # frozen backbone → fast
+  num_trainable_layers: 0
+  fc_layers: true
+  da_preset: 1
+  aug_factor: 0.2
+
+training:
+  epochs: 3
+  optimizer: "sgd"
+  learning_rate: 0.001
+  seed: 42
+  early_stopping:
+    enabled: false
+    patience: 5
+
+evaluation:
+  image_size: [299, 299]           # smaller than 640 for speed
+  num_classes: 5
+  class_names: ["0", "1", "2", "3", "4"]
+  mse_thresholds: [0.5, 1.5, 2.5, 3.5]
+
+logging:
+  comet_enabled: false
+  comet_api_key: ""
+  comet_project: ""
+  experiment_name: ""
+  experiment_tag: ""
+
+checkpoints:
+  save_dir: "checkpoints"
+  best_model_name: "smoke_best.h5"
